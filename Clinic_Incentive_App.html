@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Skin Dialogues — Doctor Incentives & Payroll</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --ink: #2B2825;
+    --ink-soft: #6B6560;
+    --line: #E8E2D8;
+    --teal: #1F4A4A;
+    --teal-dark: #143434;
+    --teal-soft: #E4ECEC;
+    --clay: #B8694A;
+    --clay-soft: #F3E4DD;
+    --sage: #5C7A5C;
+    --sage-soft: #E6ECE3;
+    --gold: #C49A4A;
+    --gold-soft: #F5EDDC;
+  }
+  *{ box-sizing: border-box; }
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    margin:0;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,.serif{ font-family: 'Source Serif 4', serif; }
+  .card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:6px;
+    font-weight:600; font-size:14px;
+    padding: 10px 18px;
+    border-radius: 9px;
+    cursor:pointer;
+    transition: all .15s ease;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .btn-primary{ background: var(--teal); color:#fff; }
+  .btn-primary:hover{ background: var(--teal-dark); }
+  .btn-ghost{ background: transparent; color: var(--teal); border-color: var(--line); }
+  .btn-ghost:hover{ background: var(--teal-soft); }
+  .btn-danger{ background: var(--clay-soft); color: var(--clay); }
+  .btn-danger:hover{ background: #ecd5c8; }
+  .btn:disabled{ opacity:.45; cursor:not-allowed; }
+  .pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12px; font-weight:600;
+    padding: 4px 10px; border-radius:99px;
+  }
+  .pill-pending{ background:var(--gold-soft); color:#8a6a1f; }
+  .pill-approved{ background:var(--teal-soft); color:var(--teal); }
+  .pill-paid{ background:var(--sage-soft); color:var(--sage); }
+  input, select, textarea{
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    width: 100%;
+    color: var(--ink);
+  }
+  input:focus, select:focus, textarea:focus{
+    outline: 2px solid var(--teal);
+    outline-offset: 1px;
+    border-color: var(--teal);
+  }
+  label{ font-size:12.5px; font-weight:600; color: var(--ink-soft); display:block; margin-bottom:4px; }
+  table{ border-collapse: collapse; width:100%; }
+  thead th{
+    position: sticky; top:0; background: var(--bg);
+    text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;
+    color: var(--ink-soft); font-weight:700;
+    padding: 10px 14px; border-bottom: 1px solid var(--line);
+  }
+  tbody td{ padding: 12px 14px; font-size:14px; border-bottom: 1px solid var(--line); }
+  tbody tr:hover{ background: #FBFAF7; }
+  .scroll-table{ max-height: 480px; overflow-y:auto; border-radius: 10px; }
+  .tab-btn{
+    font-family:'Source Serif 4', serif;
+    font-size:15px; font-weight:600;
+    padding: 10px 4px; color: var(--ink-soft);
+    border-bottom: 2.5px solid transparent;
+    cursor:pointer; transition: all .15s;
+  }
+  .tab-btn.active{ color: var(--teal); border-bottom-color: var(--teal); }
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-size:13px; color:#fff; flex-shrink:0;
+  }
+  .modal-backdrop{
+    position:fixed; inset:0; background: rgba(43,40,37,.45);
+    display:flex; align-items:center; justify-content:center;
+    z-index:50; padding:20px;
+  }
+  .modal{
+    background:#fff; border-radius:16px; width:100%; max-width:560px;
+    max-height: 88vh; overflow-y:auto;
+    padding: 28px;
+  }
+  .toast{
+    position:fixed; bottom:24px; right:24px; z-index:60;
+    background: var(--ink); color:#fff; padding: 13px 20px;
+    border-radius: 10px; font-size: 14px; font-weight:500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    display:flex; align-items:center; gap:10px;
+    animation: slideIn .25s ease;
+  }
+  .toast.error{ background: #7A3528; }
+  .toast.success{ background: var(--teal-dark); }
+  @keyframes slideIn{ from{ transform: translateY(12px); opacity:0;} to{ transform:translateY(0); opacity:1;} }
+  .spinner{
+    width:18px; height:18px; border-radius:50%;
+    border: 2.5px solid rgba(255,255,255,.25); border-top-color:#fff;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+  .empty-state{
+    text-align:center; padding: 50px 20px; color: var(--ink-soft);
+  }
+  .stat-card{ padding: 20px 22px; }
+  .stat-label{ font-size:12.5px; color: var(--ink-soft); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+  .stat-value{ font-family:'Source Serif 4', serif; font-size:28px; font-weight:600; margin-top:6px; }
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background: var(--line); border-radius:10px; }
+
+  /* Fallback layout rules (in case the Tailwind CDN is slow/blocked on a
+     manager's network) so the app never looks broken while it loads. */
+  .grid{ display:grid; gap:16px; }
+  .grid-cols-2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  @media (min-width: 768px){
+    .md\:grid-cols-5{ grid-template-columns: repeat(5, minmax(0,1fr)); }
+    .md\:grid-cols-2{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  }
+  @media (min-width: 1024px){
+    .lg\:grid-cols-3{ grid-template-columns: repeat(3, minmax(0,1fr)); }
+  }
+  .flex{ display:flex; }
+  .flex-1{ flex:1 1 0%; }
+  .flex-wrap{ flex-wrap:wrap; }
+  .items-center{ align-items:center; }
+  .justify-between{ justify-content:space-between; }
+  .justify-end{ justify-content:flex-end; }
+  .gap-1\.5{ gap:6px; } .gap-2{ gap:8px; } .gap-3{ gap:12px; } .gap-3\.5{ gap:14px; } .gap-4{ gap:16px; } .gap-7{ gap:28px; }
+  .max-w-7xl{ max-width:80rem; } .mx-auto{ margin-left:auto; margin-right:auto; }
+  .px-6{ padding-left:24px; padding-right:24px; } .py-7{ padding-top:28px; padding-bottom:28px; } .pt-6{ padding-top:24px; }
+  .p-5{ padding:20px; } .mb-1{ margin-bottom:4px; } .mb-2{ margin-bottom:8px; } .mb-3{ margin-bottom:12px; }
+  .mb-4{ margin-bottom:16px; } .mb-5{ margin-bottom:20px; } .mb-7{ margin-bottom:28px; } .mt-1{margin-top:4px;}
+  .mt-2{ margin-top:8px; } .mt-3{ margin-top:12px; } .mt-4{ margin-top:16px; } .mt-5{ margin-top:20px; } .mt-6{ margin-top:24px; }
+  .ml-auto{ margin-left:auto; } .w-full{ width:100%; } .w-44{ width:11rem; }
+  .text-xs{ font-size:12px; } .text-sm{ font-size:14px; } .text-lg{ font-size:18px; } .text-2xl{ font-size:24px; }
+  .font-medium{ font-weight:500; } .font-semibold{ font-weight:600; } .leading-none{ line-height:1; }
+  .text-center{ text-align:center; } .col-span-2{ grid-column: span 2 / span 2; }
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script>
+/* ============================================================================
+   CONFIG — paste your deployed Apps Script Web App URL below.
+   Leave blank to run in demo mode with realistic sample data.
+   ============================================================================ */
+const CONFIG = {
+  APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwLJ4vKmLdQlvbAt2BhUZcPw8D41nvoyadKRWI7Dodsv31aQFeo2LuEGoNHKkTvl994iA/exec'
+};
+
+/* ============================================================================
+   DEMO / FALLBACK DATA — used only when APPS_SCRIPT_URL is blank.
+   Mirrors real structure: 5 doctors, 3 different incentive rule shapes.
+   ============================================================================ */
+const DEMO = {
+  doctors: [
+    { doctorId:'DOC001', doctorName:'Dr Yogindher Singh', displayName:'Dr. Yogindher', specialty:'Dermatology', status:'Active', professionalCharges:0, fixedAllowance:0, dateJoined:'2025-02-01', notes:'' },
+    { doctorId:'DOC002', doctorName:'Dr Aparna Chenna', displayName:'Dr. Aparna', specialty:'Dermatology', status:'Active', professionalCharges:110000, fixedAllowance:0, dateJoined:'2025-03-01', notes:'' },
+    { doctorId:'DOC003', doctorName:'Dr. kiruthika Balakrishnan', displayName:'Dr. Kiruthika', specialty:'Dermatology', status:'Active', professionalCharges:0, fixedAllowance:0, dateJoined:'2025-09-01', notes:'' },
+    { doctorId:'DOC004', doctorName:'Dr Sahiti', displayName:'Dr. Sahiti', specialty:'Dermatology', status:'Active', professionalCharges:0, fixedAllowance:0, dateJoined:'2025-12-01', notes:'No incentive rule yet' },
+    { doctorId:'DOC005', doctorName:'Dr Praveen', displayName:'Dr. Praveen', specialty:'Dermatology', status:'Active', professionalCharges:0, fixedAllowance:0, dateJoined:'2025-12-01', notes:'No incentive rule yet' },
+  ],
+  rules: [
+    { ruleId:'R001', doctorId:'DOC002', matchType:'ALL', matchValue:'*', rateType:'PERCENT', rateValue:0.05, priority:90, active:'Yes' },
+    { ruleId:'R002', doctorId:'DOC001', matchType:'SERVICE_CATEGORY', matchValue:'Laser Hair Reduction', rateType:'PERCENT', rateValue:0.08, priority:10, active:'Yes' },
+    { ruleId:'R003', doctorId:'DOC001', matchType:'ALL', matchValue:'*', rateType:'PERCENT', rateValue:0.40, priority:90, active:'Yes' },
+    { ruleId:'R004', doctorId:'DOC003', matchType:'REFERRAL_SOURCE', matchValue:'Referred by the Dr', rateType:'PERCENT', rateValue:0.60, priority:10, active:'Yes' },
+    { ruleId:'R005', doctorId:'DOC003', matchType:'REFERRAL_SOURCE', matchValue:'Referred by DSD', rateType:'PERCENT', rateValue:0.50, priority:20, active:'Yes' },
+    { ruleId:'R006', doctorId:'DOC003', matchType:'ALL', matchValue:'*', rateType:'PERCENT', rateValue:0.50, priority:90, active:'Yes' },
+  ],
+  revenue: [
+    { entryId:'REV001', billDate:'2026-05-05', billNo:"SRH/C/26-27/009", patientName:"Mr. Sai Ram", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV002', billDate:'2026-05-08', billNo:"SRH/H/26-27/65", patientName:"Ms. Siva Shanthi Veeravalli", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV003', billDate:'2026-05-09', billNo:"SRH/C/26-27/016", patientName:"Ms. aishwarya kathiresan", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV004', billDate:'2026-05-09', billNo:"SRH/H/26-27/66", patientName:"Divya Sree Nallabothula", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"Curofic", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV005', billDate:'2026-05-09', billNo:"SRH/H/26-27/67", patientName:"Ms. samreen saba", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV006', billDate:'2026-05-09', billNo:"SRH/H/26-27/68", patientName:"Ms. Siva Parvathi P", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV007', billDate:'2026-05-13', billNo:"SRH/C/26-27/021", patientName:"Mr. Vishnu", doctorId:'DOC003', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV008', billDate:'2026-05-13', billNo:"SRH/C/26-27/022", patientName:"Ms. Vasuki", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV009', billDate:'2026-05-13', billNo:"SRH/C/26-27/023", patientName:"Ms. Shreya Aditi", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV010', billDate:'2026-05-13', billNo:"SRH/C/26-27/024", patientName:"Ms. Susila", doctorId:'DOC003', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV011', billDate:'2026-05-13', billNo:"SRH/C/26-27/025", patientName:"Ms. sireesha", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV012', billDate:'2026-05-15', billNo:"SRH/H/26-27/72", patientName:"Mrs. P. Anusha", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV013', billDate:'2026-05-16', billNo:"SRH/C/26-27/029", patientName:"Ms. Kusuma CN", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV014', billDate:'2026-05-19', billNo:"SRH/C/26-27/036", patientName:"Ms. Raekshana", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV015', billDate:'2026-05-22', billNo:"SRH/H/26-27/74", patientName:"Ms. Sushma Putheti", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:2000.0, discountAmt:0.0, eligibleAmount:2000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV016', billDate:'2026-05-22', billNo:"SRH/H/26-27/75", patientName:"Ms. Keerthi Chenna", doctorId:'DOC002', serviceCategory:"Laser Hair Reduction", serviceName:"Laser Hair Reduction - B Face", grossAmount:31860.0, discountAmt:0.0, eligibleAmount:31860.0, paymentStatus:"Part Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV017', billDate:'2026-05-22', billNo:"SRH/H/26-27/76", patientName:"Ms. Sai Loosha", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV018', billDate:'2026-05-23', billNo:"SRH/H/26-27/77", patientName:"Ms. Archana Yendamuri", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV019', billDate:'2026-05-25', billNo:"SRH/H/26-27/78", patientName:"Ms. Niveditha Makam", doctorId:'DOC002', serviceCategory:"CO2 Laser", serviceName:"Co2 Laser - Face", grossAmount:9440.0, discountAmt:0.0, eligibleAmount:9440.0, paymentStatus:"Part Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV020', billDate:'2026-05-25', billNo:"SRH/H/26-27/78", patientName:"Ms. Niveditha Makam", doctorId:'DOC002', serviceCategory:"Peel", serviceName:"Yellow Peel", grossAmount:7080.0, discountAmt:0.0, eligibleAmount:7080.0, paymentStatus:"Part Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV021', billDate:'2026-05-25', billNo:"SRH/H/26-27/78", patientName:"Ms. Niveditha Makam", doctorId:'DOC002', serviceCategory:"PRP", serviceName:"GFC - Face", grossAmount:9440.0, discountAmt:0.0, eligibleAmount:9440.0, paymentStatus:"Part Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV022', billDate:'2026-05-25', billNo:"SRH/H/26-27/79", patientName:"Mrs. Krishnaveni", doctorId:'DOC002', serviceCategory:"", serviceName:"Laser Toning - Face", grossAmount:10325.0, discountAmt:0.0, eligibleAmount:10325.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV023', billDate:'2026-05-26', billNo:"SRH/C/26-27/052", patientName:"Ms. kasvitha kalapati", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV024', billDate:'2026-05-26', billNo:"SRH/H/26-27/80", patientName:"Mrs. Krishnaveni", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV025', billDate:'2026-05-26', billNo:"SRH/H/26-27/81", patientName:"Ms. Niveditha Makam", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV026', billDate:'2026-05-26', billNo:"SRH/C/26-27/055", patientName:"Ms. Rajamadhuri Kannan", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV027', billDate:'2026-05-28', billNo:"SRH/H/26-27/82", patientName:"Mr. Abhishek", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV028', billDate:'2026-05-29', billNo:"SRH/C/26-27/058", patientName:"Ms. Rupa Rasagna", doctorId:'DOC001', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV029', billDate:'2026-05-30', billNo:"SRH/H/26-27/83", patientName:"Ms. Siva Parvathi P", doctorId:'DOC002', serviceCategory:"PRP", serviceName:"GFC - Face", grossAmount:9440.0, discountAmt:0.0, eligibleAmount:9440.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV030', billDate:'2026-05-30', billNo:"SRH/H/26-27/83", patientName:"Ms. Siva Parvathi P", doctorId:'DOC002', serviceCategory:"Peel", serviceName:"Chemical Peel - Spot", grossAmount:7670.0, discountAmt:0.0, eligibleAmount:7670.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV031', billDate:'2026-05-30', billNo:"SRH/H/26-27/83", patientName:"Ms. Siva Parvathi P", doctorId:'DOC002', serviceCategory:"CO2 Laser", serviceName:"Co2 Laser - Face", grossAmount:9440.0, discountAmt:0.0, eligibleAmount:9440.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV032', billDate:'2026-05-30', billNo:"SRH/H/26-27/84", patientName:"Ms. Bhavani nallani", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV033', billDate:'2026-05-30', billNo:"SRH/H/26-27/85", patientName:"Ms. Sravanthi", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Consultation", grossAmount:2000.0, discountAmt:0.0, eligibleAmount:2000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+    { entryId:'REV034', billDate:'2026-05-30', billNo:"SRH/C/26-27/060", patientName:"Ms. REDDAPPAGARI SAI SHREYA", doctorId:'DOC002', serviceCategory:"Consultation", serviceName:"Video Consultation", grossAmount:1000.0, discountAmt:0.0, eligibleAmount:1000.0, paymentStatus:"Full Paid", referralSource:"", refundFlag:'No', source:'Clinicea Import', monthKey:'2026-05' },
+  ],
+  payroll: {
+    '2026-05': [
+      { payrollId:'PAY-2026-05-DOC001', monthKey:'2026-05', doctorId:'DOC001', doctorName:'Dr. Yogindher', professionalCharges:0, eligibleRevenue:8000.0, incentiveEarned:3200.0, allowances:0, bonus:0, deductions:0, reimbursements:0, finalPayable:3200.0, status:'Pending', notes:'' },
+      { payrollId:'PAY-2026-05-DOC002', monthKey:'2026-05', doctorId:'DOC002', doctorName:'Dr. Aparna', professionalCharges:110000, eligibleRevenue:112695.0, incentiveEarned:5634.75, allowances:0, bonus:0, deductions:0, reimbursements:0, finalPayable:115634.75, status:'Pending', notes:'' },
+      { payrollId:'PAY-2026-05-DOC003', monthKey:'2026-05', doctorId:'DOC003', doctorName:'Dr. Kiruthika', professionalCharges:0, eligibleRevenue:2000.0, incentiveEarned:1000.0, allowances:0, bonus:0, deductions:0, reimbursements:0, finalPayable:1000.0, status:'Pending', notes:'' },
+      { payrollId:'PAY-2026-05-DOC004', monthKey:'2026-05', doctorId:'DOC004', doctorName:'Dr. Sahiti', professionalCharges:0, eligibleRevenue:0, incentiveEarned:0, allowances:0, bonus:0, deductions:0, reimbursements:0, finalPayable:0, status:'Pending', notes:'' },
+      { payrollId:'PAY-2026-05-DOC005', monthKey:'2026-05', doctorId:'DOC005', doctorName:'Dr. Praveen', professionalCharges:0, eligibleRevenue:0, incentiveEarned:0, allowances:0, bonus:0, deductions:0, reimbursements:0, finalPayable:0, status:'Pending', notes:'' },
+    ]
+  }
+};
+
+/* ============================================================================
+   STATE
+   ============================================================================ */
+let STATE = {
+  tab: 'overview',
+  month: '2026-05',
+  doctors: [],
+  rules: [],
+  revenue: [],
+  payroll: [],
+  overview: null,
+  loading: true,
+  isDemo: !CONFIG.APPS_SCRIPT_URL,
+  modal: null,
+  search: '',
+  toasts: []
+};
+
+const AVATAR_COLORS = ['#1F4A4A','#B8694A','#5C7A5C','#8a6a1f','#7A3528','#3D5A80'];
+function avatarColor(doctorId){
+  let hash = 0;
+  for (let i=0;i<doctorId.length;i++) hash = (hash*31 + doctorId.charCodeAt(i)) >>> 0;
+  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
+}
+function initials(name){
+  return (name||'').replace(/^Dr\.?\s*/i,'').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+}
+function money(n){
+  n = Number(n)||0;
+  return '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+}
+function monthLabel(mk){
+  const [y,m] = mk.split('-');
+  const names = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return names[parseInt(m,10)-1] + ' ' + y;
+}
+function lastNMonths(n){
+  const out = [];
+  const now = new Date('2026-06-24');
+  for (let i=0;i<n;i++){
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    out.push(d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'));
+  }
+  return out;
+}
+
+/* ============================================================================
+   API LAYER — talks to Apps Script, or falls back to DEMO data
+   ============================================================================ */
+async function api(action, payload, method) {
+  method = method || 'GET';
+  if (STATE.isDemo) return demoApi(action, payload);
+
+  try {
+    let url = CONFIG.APPS_SCRIPT_URL;
+    let opts = {};
+    if (method === 'GET') {
+      const qs = new URLSearchParams({ action, ...(payload||{}) }).toString();
+      url += '?' + qs;
+    } else {
+      opts = {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...(payload||{}) })
+      };
+    }
+    const res = await fetch(url, opts);
+    const data = await res.json();
+    if (!data.success) throw new Error(data.error || 'Request failed');
+    return data;
+  } catch (err) {
+    showToast(err.message || 'Something went wrong reaching the server', 'error');
+    throw err;
+  }
+}
+
+function demoApi(action, payload){
+  return new Promise(resolve => {
+    setTimeout(() => {
+      switch(action){
+        case 'getDoctors':
+          resolve({ success:true, doctors: STATE.doctors });
+          break;
+        case 'getRevenue': {
+          let rows = STATE.revenue.filter(r => r.monthKey === payload.month);
+          if (payload.doctorId) rows = rows.filter(r => r.doctorId === payload.doctorId);
+          resolve({ success:true, entries: rows });
+          break;
+        }
+        case 'getPayroll':
+          resolve({ success:true, payroll: STATE.payroll.filter(p => p.monthKey === (payload.month)) });
+          break;
+        case 'getOverview':
+          resolve({ success:true, ...computeDemoOverview(payload.month) });
+          break;
+        case 'addDoctor': {
+          const id = 'DOC' + String(STATE.doctors.length+1).padStart(3,'0');
+          STATE.doctors.push({ doctorId:id, doctorName:payload.doctorName, displayName:payload.displayName||payload.doctorName, specialty:payload.specialty||'General', status:'Active', professionalCharges:Number(payload.professionalCharges)||0, fixedAllowance:Number(payload.fixedAllowance)||0, dateJoined:'2026-06-24', notes:payload.notes||'' });
+          resolve({ success:true, doctorId:id });
+          break;
+        }
+        case 'updateDoctor': {
+          const d = STATE.doctors.find(d=>d.doctorId===payload.doctorId);
+          if (d) Object.assign(d, payload);
+          resolve({ success:true });
+          break;
+        }
+        case 'addRevenueEntry': {
+          const id = 'REV' + String(STATE.revenue.length+1).padStart(3,'0');
+          const eligible = computeEligibleDemo(payload.grossAmount, payload.discountAmt, payload.paymentStatus, payload.refundFlag);
+          STATE.revenue.push({ entryId:id, ...payload, discountAmt:Number(payload.discountAmt)||0, grossAmount:Number(payload.grossAmount), eligibleAmount:eligible, monthKey: payload.billDate.slice(0,7), source:'Manual Entry' });
+          resolve({ success:true, entryId:id });
+          break;
+        }
+        case 'updateRevenueEntry': {
+          const r = STATE.revenue.find(r=>r.entryId===payload.entryId);
+          if (r){
+            Object.assign(r, payload);
+            r.grossAmount = Number(r.grossAmount); r.discountAmt = Number(r.discountAmt)||0;
+            r.eligibleAmount = computeEligibleDemo(r.grossAmount, r.discountAmt, r.paymentStatus, r.refundFlag);
+            r.monthKey = r.billDate.slice(0,7);
+          }
+          resolve({ success:true });
+          break;
+        }
+        case 'bulkImportRevenue': {
+          let imported = 0;
+          payload.rows.forEach(row => {
+            const doc = STATE.doctors.find(d => normName(d.doctorName)===normName(row.doctorName));
+            if (!doc) return;
+            const id = 'REV' + String(STATE.revenue.length+1+imported).padStart(3,'0');
+            const eligible = computeEligibleDemo(row.grossAmount, row.discountAmt, row.paymentStatus||'Full Paid', row.refundFlag||'No');
+            STATE.revenue.push({ entryId:id, billDate: row.billDate, billNo: row.billNo||'', patientName: row.patientName||'', doctorId: doc.doctorId, serviceCategory: row.serviceCategory||'', serviceName: row.serviceName||'', grossAmount:Number(row.grossAmount), discountAmt:Number(row.discountAmt)||0, eligibleAmount: eligible, paymentStatus: row.paymentStatus||'Full Paid', referralSource: row.referralSource||'', refundFlag: row.refundFlag||'No', source:'Clinicea Import', monthKey: row.billDate.slice(0,7) });
+            imported++;
+          });
+          resolve({ success:true, imported, skippedCount: payload.rows.length-imported, skipped: [] });
+          break;
+        }
+        case 'updatePayrollInput': {
+          const p = STATE.payroll.find(p=>p.payrollId===payload.payrollId);
+          if (p){
+            ['professionalCharges','allowances','bonus','deductions','reimbursements'].forEach(k=>{
+              if (payload[k]!==undefined) p[k]=Number(payload[k]);
+            });
+            if (payload.notes!==undefined) p.notes = payload.notes;
+            p.finalPayable = p.professionalCharges + p.incentiveEarned + p.allowances + p.bonus + p.reimbursements - p.deductions;
+          }
+          resolve({ success:true, finalPayable: p ? p.finalPayable : 0 });
+          break;
+        }
+        case 'approvePayroll': {
+          const p = STATE.payroll.find(p=>p.payrollId===payload.payrollId);
+          if (p) p.status = 'Approved';
+          resolve({ success:true });
+          break;
+        }
+        case 'markPayrollPaid': {
+          const p = STATE.payroll.find(p=>p.payrollId===payload.payrollId);
+          if (p) p.status = 'Paid';
+          resolve({ success:true });
+          break;
+        }
+        default:
+          resolve({ success:true });
+      }
+    }, 280);
+  });
+}
+function normName(n){ return String(n||'').trim().toLowerCase().replace(/^dr\.?\s*/,''); }
+function computeEligibleDemo(gross, discount, status, refund){
+  if (String(refund).toLowerCase()==='yes') return 0;
+  if (!['Full Paid','Part Paid'].includes(status)) return 0;
+  return Math.max(0, Number(gross)-(Number(discount)||0));
+}
+function computeIncentiveDemo(doctorId, serviceCategory, referralSource, eligibleAmount){
+  const candidates = STATE.rules.filter(r=>{
+    if (r.doctorId!==doctorId || r.active!=='Yes') return false;
+    if (r.matchType==='ALL') return true;
+    if (r.matchType==='SERVICE_CATEGORY') return normName(r.matchValue)===normName(serviceCategory);
+    if (r.matchType==='REFERRAL_SOURCE') return normName(r.matchValue)===normName(referralSource);
+    return false;
+  });
+  if (!candidates.length) return 0;
+  candidates.sort((a,b)=>a.priority-b.priority);
+  const rule = candidates[0];
+  return rule.rateType==='PERCENT' ? eligibleAmount*rule.rateValue : rule.rateValue;
+}
+function computeDemoOverview(month){
+  const monthRevenue = STATE.revenue.filter(r=>r.monthKey===month);
+  const byDoctor = {};
+  monthRevenue.forEach(r=>{
+    if (!byDoctor[r.doctorId]) byDoctor[r.doctorId] = { revenue:0, incentive:0, count:0 };
+    byDoctor[r.doctorId].revenue += r.eligibleAmount;
+    byDoctor[r.doctorId].count += 1;
+    if (r.eligibleAmount>0) byDoctor[r.doctorId].incentive += computeIncentiveDemo(r.doctorId, r.serviceCategory, r.referralSource, r.eligibleAmount);
+  });
+  const monthPayroll = STATE.payroll.filter(p=>p.monthKey===month);
+  const totalEligibleRevenue = Object.values(byDoctor).reduce((s,d)=>s+d.revenue,0);
+  const totalIncentive = Object.values(byDoctor).reduce((s,d)=>s+d.incentive,0);
+  const totalPayroll = monthPayroll.reduce((s,p)=>s+p.finalPayable,0);
+  const activeDoctors = STATE.doctors.filter(d=>d.status==='Active').length;
+  const pendingApprovals = monthPayroll.filter(p=>p.status==='Pending').length;
+  const doctorSummaries = STATE.doctors.filter(d=>d.status==='Active').map(d=>{
+    const agg = byDoctor[d.doctorId] || {revenue:0,incentive:0,count:0};
+    const pr = monthPayroll.find(p=>p.doctorId===d.doctorId);
+    return { doctorId:d.doctorId, doctorName:d.displayName, specialty:d.specialty, eligibleRevenue:agg.revenue, incentive:agg.incentive, transactionCount:agg.count, finalPayable: pr?pr.finalPayable:0, payrollStatus: pr?pr.status:'Pending' };
+  });
+  return { month, totalEligibleRevenue, totalIncentive, totalPayroll, activeDoctors, pendingApprovals, doctorSummaries };
+}
+
+/* ============================================================================
+   TOASTS
+   ============================================================================ */
+let toastTimer = 0;
+function showToast(msg, type){
+  STATE.toasts = [{ id: ++toastTimer, msg, type: type||'success' }];
+  render();
+  setTimeout(()=>{ STATE.toasts = STATE.toasts.filter(t=>t.msg!==msg); render(); }, 3200);
+}
+
+/* ============================================================================
+   DATA LOADING
+   ============================================================================ */
+async function loadAll(){
+  STATE.loading = true; render();
+  if (STATE.isDemo && STATE.doctors.length===0){
+    STATE.doctors = JSON.parse(JSON.stringify(DEMO.doctors));
+    STATE.rules = JSON.parse(JSON.stringify(DEMO.rules));
+    STATE.revenue = JSON.parse(JSON.stringify(DEMO.revenue));
+    STATE.payroll = JSON.parse(JSON.stringify(DEMO.payroll['2026-05']));
+  }
+  try{
+    const [docRes, payRes, ovRes] = await Promise.all([
+      api('getDoctors'),
+      api('getPayroll', { month: STATE.month }),
+      api('getOverview', { month: STATE.month })
+    ]);
+    if (!STATE.isDemo){ STATE.doctors = docRes.doctors; STATE.payroll = payRes.payroll; }
+    STATE.overview = ovRes;
+    if (STATE.tab==='revenue'){
+      const revRes = await api('getRevenue', { month: STATE.month });
+      if (!STATE.isDemo) STATE.revenue = revRes.entries;
+    }
+  } catch(e){ /* toast already shown */ }
+  STATE.loading = false; render();
+}
+
+async function loadRevenueForMonth(){
+  if (!STATE.isDemo){
+    const revRes = await api('getRevenue', { month: STATE.month });
+    STATE.revenue = revRes.entries;
+  }
+}
+
+async function onMonthChange(newMonth){
+  STATE.month = newMonth;
+  await loadAll();
+}
+
+/* ============================================================================
+   RENDER — root
+   ============================================================================ */
+function render(){
+  const root = document.getElementById('app');
+  root.innerHTML = `
+    ${renderHeader()}
+    <div class="max-w-7xl mx-auto px-6 py-7">
+      ${STATE.loading ? renderLoading() : renderTab()}
+    </div>
+    ${renderToasts()}
+    ${STATE.modal ? renderModal() : ''}
+  `;
+  attachHandlers();
+}
+
+function renderHeader(){
+  const months = lastNMonths(14);
+  return `
+  <div class="sticky top-0 z-30" style="background:var(--bg); border-bottom:1px solid var(--line);">
+    <div class="max-w-7xl mx-auto px-6 pt-6">
+      <div class="flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <h1 class="text-2xl font-semibold" style="color:var(--teal)">Deep Skin Dialogues</h1>
+          <p class="text-sm" style="color:var(--ink-soft)">Doctor incentives &amp; payroll ${STATE.isDemo ? '<span class="pill pill-pending">Demo data</span>' : ''}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="m-0" style="margin-bottom:0">Month</label>
+          <select id="monthSelect" class="w-44">
+            ${months.map(m=>`<option value="${m}" ${m===STATE.month?'selected':''}>${monthLabel(m)}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+      <div class="flex gap-7 mt-5">
+        ${['overview','revenue','payroll','doctors'].map(t=>`
+          <div class="tab-btn ${STATE.tab===t?'active':''}" data-tab="${t}">
+            ${({overview:'Overview', revenue:'Revenue Entry', payroll:'Payroll', doctors:'Doctors'})[t]}
+          </div>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderLoading(){
+  return `<div class="empty-state"><div class="spinner mx-auto" style="border-top-color:var(--teal); border-color:rgba(31,74,74,.15)"></div><p class="mt-4">Loading…</p></div>`;
+}
+
+function renderToasts(){
+  return STATE.toasts.map(t => `
+    <div class="toast ${t.type}">
+      ${t.type==='error' ? '⚠️' : '✓'} ${t.msg}
+    </div>`).join('');
+}
+
+function renderTab(){
+  if (STATE.tab==='overview') return renderOverview();
+  if (STATE.tab==='revenue') return renderRevenue();
+  if (STATE.tab==='payroll') return renderPayroll();
+  if (STATE.tab==='doctors') return renderDoctors();
+  return '';
+}
+
+/* ---------------------------------------------------------------------- OVERVIEW */
+function renderOverview(){
+  const ov = STATE.overview || { totalEligibleRevenue:0, totalIncentive:0, totalPayroll:0, activeDoctors:0, pendingApprovals:0, doctorSummaries:[] };
+  return `
+  <div>
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-7">
+      ${statCard('Eligible revenue', money(ov.totalEligibleRevenue))}
+      ${statCard('Incentive payout', money(ov.totalIncentive))}
+      ${statCard('Total payroll', money(ov.totalPayroll))}
+      ${statCard('Active doctors', ov.activeDoctors)}
+      ${statCard('Pending approvals', ov.pendingApprovals, ov.pendingApprovals>0 ? 'var(--clay)' : null)}
+    </div>
+
+    <h2 class="text-lg font-semibold mb-4" style="color:var(--ink)">Doctor summary — ${monthLabel(STATE.month)}</h2>
+    ${ov.doctorSummaries.length===0 ? emptyState('No revenue recorded yet', 'Add revenue from the Revenue Entry tab to see doctor totals here.') : `
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${ov.doctorSummaries.map(d => `
+        <div class="card p-5">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="avatar" style="background:${avatarColor(d.doctorId)}">${initials(d.doctorName)}</div>
+            <div>
+              <div class="font-semibold">${d.doctorName}</div>
+              <div class="text-xs" style="color:var(--ink-soft)">${d.specialty||''}</div>
+            </div>
+            <div class="ml-auto">${payrollPill(d.payrollStatus)}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-sm">
+            <div><div style="color:var(--ink-soft)" class="text-xs">Eligible revenue</div><div class="font-semibold">${money(d.eligibleRevenue)}</div></div>
+            <div><div style="color:var(--ink-soft)" class="text-xs">Incentive</div><div class="font-semibold">${money(d.incentive)}</div></div>
+            <div><div style="color:var(--ink-soft)" class="text-xs">Transactions</div><div class="font-semibold">${d.transactionCount}</div></div>
+            <div><div style="color:var(--ink-soft)" class="text-xs">Payable</div><div class="font-semibold" style="color:var(--teal)">${money(d.finalPayable)}</div></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>`}
+  </div>`;
+}
+function statCard(label, value, color){
+  return `<div class="card stat-card"><div class="stat-label">${label}</div><div class="stat-value" style="${color?`color:${color}`:''}">${value}</div></div>`;
+}
+function payrollPill(status){
+  const cls = status==='Paid' ? 'pill-paid' : status==='Approved' ? 'pill-approved' : 'pill-pending';
+  return `<span class="pill ${cls}">${status}</span>`;
+}
+function emptyState(title, sub){
+  return `<div class="card empty-state"><div class="serif text-lg font-semibold mb-1" style="color:var(--ink)">${title}</div><div class="text-sm">${sub}</div></div>`;
+}
+
+/* ---------------------------------------------------------------------- REVENUE */
+function renderRevenue(){
+  const docMap = {}; STATE.doctors.forEach(d=>docMap[d.doctorId]=d);
+  let rows = STATE.revenue.filter(r => r.monthKey === STATE.month);
+  if (STATE.search.trim()){
+    const q = STATE.search.trim().toLowerCase();
+    rows = rows.filter(r => (r.patientName||'').toLowerCase().includes(q) || (r.serviceName||'').toLowerCase().includes(q) || (docMap[r.doctorId]?.displayName||'').toLowerCase().includes(q));
+  }
+  rows = rows.slice().sort((a,b)=> (b.billDate||'').localeCompare(a.billDate||''));
+
+  return `
+  <div>
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+      <h2 class="text-lg font-semibold">Revenue — ${monthLabel(STATE.month)}</h2>
+      <div class="flex gap-2">
+        <button class="btn btn-ghost" data-action="open-import">Import from Clinicea</button>
+        <button class="btn btn-primary" data-action="open-add-revenue">+ Add revenue</button>
+      </div>
+    </div>
+
+    <input id="revenueSearch" class="mb-4" style="max-width:320px" placeholder="Search patient, service, or doctor…" value="${STATE.search}">
+
+    ${rows.length===0 ? emptyState('No revenue entries yet', 'Add a single entry or import a batch from your Clinicea export.') : `
+    <div class="card scroll-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>Patient</th><th>Doctor</th><th>Service</th>
+            <th>Gross</th><th>Eligible</th><th>Status</th><th>Source</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(r => `
+            <tr>
+              <td>${r.billDate||''}</td>
+              <td>${r.patientName||'—'}</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <div class="avatar" style="width:26px;height:26px;font-size:10px;background:${avatarColor(r.doctorId)}">${initials(docMap[r.doctorId]?.displayName||'?')}</div>
+                  ${docMap[r.doctorId]?.displayName || r.doctorId}
+                </div>
+              </td>
+              <td>${r.serviceName||r.serviceCategory||'—'}${r.refundFlag==='Yes' ? ' <span class="pill pill-pending" style="background:var(--clay-soft);color:var(--clay)">Refunded</span>' : ''}</td>
+              <td>${money(r.grossAmount)}</td>
+              <td class="font-semibold">${money(r.eligibleAmount)}</td>
+              <td>${r.paymentStatus||''}</td>
+              <td><span class="text-xs" style="color:var(--ink-soft)">${r.source||'Manual'}</span></td>
+              <td><button class="btn btn-ghost" style="padding:6px 12px" data-action="edit-revenue" data-id="${r.entryId}">Edit</button></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`}
+  </div>`;
+}
+
+/* ---------------------------------------------------------------------- PAYROLL */
+function renderPayroll(){
+  let rows = STATE.payroll.filter(p => p.monthKey === STATE.month);
+  return `
+  <div>
+    <h2 class="text-lg font-semibold mb-5">Payroll — ${monthLabel(STATE.month)}</h2>
+    ${rows.length===0 ? emptyState('No payroll rows for this month', 'Payroll rows are created automatically once revenue is recorded for active doctors.') : `
+    <div class="card scroll-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Doctor</th><th>Professional charges</th><th>Eligible revenue</th><th>Incentive</th>
+            <th>Allowances</th><th>Bonus</th><th>Deductions</th><th>Reimb.</th>
+            <th>Payable</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(p => `
+            <tr>
+              <td class="font-semibold">${p.doctorName}</td>
+              <td>${money(p.professionalCharges)}</td>
+              <td>${money(p.eligibleRevenue)}</td>
+              <td>${money(p.incentiveEarned)}</td>
+              <td>${money(p.allowances)}</td>
+              <td>${money(p.bonus)}</td>
+              <td>${money(p.deductions)}</td>
+              <td>${money(p.reimbursements)}</td>
+              <td class="font-semibold" style="color:var(--teal)">${money(p.finalPayable)}</td>
+              <td>${payrollPill(p.status)}</td>
+              <td>
+                <div class="flex gap-1.5">
+                  ${p.status!=='Paid' ? `<button class="btn btn-ghost" style="padding:6px 10px" data-action="edit-payroll" data-id="${p.payrollId}">Edit</button>` : ''}
+                  ${p.status==='Pending' ? `<button class="btn btn-primary" style="padding:6px 10px" data-action="approve-payroll" data-id="${p.payrollId}">Approve</button>` : ''}
+                  ${p.status==='Approved' ? `<button class="btn btn-primary" style="padding:6px 10px" data-action="mark-paid" data-id="${p.payrollId}">Mark paid</button>` : ''}
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>`}
+  </div>`;
+}
+
+/* ---------------------------------------------------------------------- DOCTORS */
+function renderDoctors(){
+  return `
+  <div>
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-lg font-semibold">Doctors</h2>
+      <button class="btn btn-primary" data-action="open-add-doctor">+ Add doctor</button>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+      ${STATE.doctors.map(d => `
+        <div class="card p-5">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="avatar" style="background:${avatarColor(d.doctorId)}">${initials(d.displayName||d.doctorName)}</div>
+            <div class="flex-1">
+              <div class="font-semibold">${d.displayName||d.doctorName}</div>
+              <div class="text-xs" style="color:var(--ink-soft)">${d.specialty||'General'} · ${d.doctorId}</div>
+            </div>
+            <span class="pill ${d.status==='Active'?'pill-paid':'pill-pending'}">${d.status}</span>
+          </div>
+          <div class="text-sm mb-1" style="color:var(--ink-soft)">Professional charges: <span style="color:var(--ink)" class="font-medium">${money(d.professionalCharges)}/mo</span></div>
+          ${d.notes ? `<div class="text-xs mt-2" style="color:var(--clay)">${d.notes}</div>` : ''}
+          <button class="btn btn-ghost w-full mt-3" data-action="edit-doctor" data-id="${d.doctorId}">Edit</button>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+}
+
+/* ============================================================================
+   MODALS
+   ============================================================================ */
+function renderModal(){
+  const m = STATE.modal;
+  let body = '';
+  let title = '';
+
+  if (m.type==='addDoctor' || m.type==='editDoctor'){
+    const d = m.data || {};
+    title = m.type==='addDoctor' ? 'Add doctor' : 'Edit doctor';
+    body = `
+      <div class="grid gap-3.5">
+        <div><label>Doctor name</label><input id="f_doctorName" value="${d.doctorName||''}" placeholder="Dr First Last"></div>
+        <div><label>Display name (shown in app)</label><input id="f_displayName" value="${d.displayName||''}" placeholder="Dr. First"></div>
+        <div><label>Specialty</label><input id="f_specialty" value="${d.specialty||'Dermatology'}" placeholder="e.g. Dermatology, Cardiology"></div>
+        <div><label>Monthly professional charges (₹)</label><input id="f_professionalCharges" type="number" value="${d.professionalCharges||0}"></div>
+        <div><label>Status</label>
+          <select id="f_status">
+            <option value="Active" ${d.status==='Active'?'selected':''}>Active</option>
+            <option value="Inactive" ${d.status==='Inactive'?'selected':''}>Inactive</option>
+          </select>
+        </div>
+        <div><label>Notes</label><textarea id="f_notes" rows="2">${d.notes||''}</textarea></div>
+      </div>`;
+  }
+
+  if (m.type==='addRevenue' || m.type==='editRevenue'){
+    const r = m.data || {};
+    title = m.type==='addRevenue' ? 'Add revenue entry' : 'Edit revenue entry';
+    body = `
+      <div class="grid grid-cols-2 gap-3.5">
+        <div class="col-span-2"><label>Doctor</label>
+          <select id="f_doctorId">
+            ${STATE.doctors.map(d=>`<option value="${d.doctorId}" ${r.doctorId===d.doctorId?'selected':''}>${d.displayName}</option>`).join('')}
+          </select>
+        </div>
+        <div><label>Bill date</label><input id="f_billDate" type="date" value="${r.billDate||''}"></div>
+        <div><label>Bill no.</label><input id="f_billNo" value="${r.billNo||''}"></div>
+        <div class="col-span-2"><label>Patient name</label><input id="f_patientName" value="${r.patientName||''}"></div>
+        <div><label>Service category</label><input id="f_serviceCategory" value="${r.serviceCategory||''}" placeholder="e.g. Consultation"></div>
+        <div><label>Service name</label><input id="f_serviceName" value="${r.serviceName||''}" placeholder="e.g. Yellow Peel"></div>
+        <div><label>Gross amount (₹)</label><input id="f_grossAmount" type="number" value="${r.grossAmount||''}"></div>
+        <div><label>Discount amount (₹)</label><input id="f_discountAmt" type="number" value="${r.discountAmt||0}"></div>
+        <div><label>Payment status</label>
+          <select id="f_paymentStatus">
+            ${['Full Paid','Part Paid','Unpaid','Cancelled'].map(s=>`<option ${r.paymentStatus===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div><label>Refund?</label>
+          <select id="f_refundFlag">
+            <option value="No" ${r.refundFlag!=='Yes'?'selected':''}>No</option>
+            <option value="Yes" ${r.refundFlag==='Yes'?'selected':''}>Yes</option>
+          </select>
+        </div>
+        <div class="col-span-2"><label>Referral source (optional)</label><input id="f_referralSource" value="${r.referralSource||''}" placeholder="e.g. Referred by DSD"></div>
+        <div class="col-span-2"><label>Notes</label><input id="f_notes" value="${r.notes||''}"></div>
+      </div>`;
+  }
+
+  if (m.type==='importRevenue'){
+    title = 'Import revenue from Clinicea';
+    body = `
+      <p class="text-sm mb-3" style="color:var(--ink-soft)">Upload a Clinicea export (.csv) or paste rows copied from Excel. Required columns: Bill Date, Patient/Client Name, Consulted By (doctor), Service Category or Item, Total/Paid Amount, Status. Discount, Source, and Bill No are optional.</p>
+      <div class="mb-3">
+        <label>Upload file (.csv)</label>
+        <input id="f_importFile" type="file" accept=".csv">
+      </div>
+      <div class="mb-3 text-center text-xs" style="color:var(--ink-soft)">— or —</div>
+      <div class="mb-2">
+        <label>Paste rows (tab-separated, first row = headers)</label>
+        <textarea id="f_importPaste" rows="6" placeholder="Bill Date	Client Name	Consulted By	ServiceCategory	Total Amt	Status"></textarea>
+      </div>
+      <div id="importPreview" class="text-xs mt-2" style="color:var(--ink-soft)"></div>
+    `;
+  }
+
+  if (m.type==='editPayroll'){
+    const p = m.data || {};
+    title = 'Edit payroll — ' + p.doctorName;
+    body = `
+      <div class="grid grid-cols-2 gap-3.5">
+        <div><label>Professional charges (₹)</label><input id="f_professionalCharges" type="number" value="${p.professionalCharges||0}"></div>
+        <div><label>Incentive earned (auto)</label><input value="${money(p.incentiveEarned)}" disabled></div>
+        <div><label>Allowances (₹)</label><input id="f_allowances" type="number" value="${p.allowances||0}"></div>
+        <div><label>Bonus (₹)</label><input id="f_bonus" type="number" value="${p.bonus||0}"></div>
+        <div><label>Deductions (₹)</label><input id="f_deductions" type="number" value="${p.deductions||0}"></div>
+        <div><label>Reimbursements (₹)</label><input id="f_reimbursements" type="number" value="${p.reimbursements||0}"></div>
+        <div class="col-span-2"><label>Notes</label><textarea id="f_notes" rows="2">${p.notes||''}</textarea></div>
+      </div>`;
+  }
+
+  return `
+  <div class="modal-backdrop" data-action="close-modal">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="text-lg font-semibold serif">${title}</h3>
+        <button data-action="close-modal" class="text-2xl leading-none" style="color:var(--ink-soft)">&times;</button>
+      </div>
+      ${body}
+      <div class="flex justify-end gap-2 mt-6">
+        <button class="btn btn-ghost" data-action="close-modal">Cancel</button>
+        <button class="btn btn-primary" data-action="save-modal">Save</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================================
+   EVENT HANDLERS
+   ============================================================================ */
+function attachHandlers(){
+  const monthSelect = document.getElementById('monthSelect');
+  if (monthSelect) monthSelect.onchange = e => onMonthChange(e.target.value);
+
+  const search = document.getElementById('revenueSearch');
+  if (search) search.oninput = e => { STATE.search = e.target.value; render(); };
+
+  document.querySelectorAll('[data-tab]').forEach(el => {
+    el.onclick = async () => {
+      STATE.tab = el.dataset.tab;
+      if (STATE.tab==='revenue') await loadRevenueForMonth();
+      render();
+    };
+  });
+
+  document.querySelectorAll('[data-action]').forEach(el => {
+    el.onclick = (e) => {
+      const action = el.dataset.action;
+      const id = el.dataset.id;
+      handleAction(action, id, e);
+    };
+  });
+
+  const importFile = document.getElementById('f_importFile');
+  if (importFile) importFile.onchange = handleImportFilePreview;
+  const importPaste = document.getElementById('f_importPaste');
+  if (importPaste) importPaste.oninput = handleImportPastePreview;
+}
+
+function handleAction(action, id){
+  if (action==='close-modal'){ STATE.modal = null; render(); return; }
+  if (action==='open-add-doctor'){ STATE.modal = { type:'addDoctor', data:{} }; render(); return; }
+  if (action==='edit-doctor'){ STATE.modal = { type:'editDoctor', data: STATE.doctors.find(d=>d.doctorId===id) }; render(); return; }
+  if (action==='open-add-revenue'){ STATE.modal = { type:'addRevenue', data:{ billDate: STATE.month+'-01', paymentStatus:'Full Paid' } }; render(); return; }
+  if (action==='edit-revenue'){ STATE.modal = { type:'editRevenue', data: STATE.revenue.find(r=>r.entryId===id) }; render(); return; }
+  if (action==='open-import'){ STATE.modal = { type:'importRevenue', data:{ rows: [] } }; render(); return; }
+  if (action==='edit-payroll'){ STATE.modal = { type:'editPayroll', data: STATE.payroll.find(p=>p.payrollId===id) }; render(); return; }
+  if (action==='approve-payroll'){ doApprovePayroll(id); return; }
+  if (action==='mark-paid'){ doMarkPaid(id); return; }
+  if (action==='save-modal'){ doSaveModal(); return; }
+}
+
+async function doApprovePayroll(id){
+  try{
+    await api('approvePayroll', { payrollId:id }, 'POST');
+    showToast('Payroll approved');
+    await loadAll();
+  }catch(e){}
+}
+async function doMarkPaid(id){
+  try{
+    await api('markPayrollPaid', { payrollId:id }, 'POST');
+    showToast('Marked as paid');
+    await loadAll();
+  }catch(e){}
+}
+
+async function doSaveModal(){
+  const m = STATE.modal;
+  try{
+    if (m.type==='addDoctor'){
+      const payload = readDoctorForm();
+      await api('addDoctor', payload, 'POST');
+      showToast('Doctor added');
+    } else if (m.type==='editDoctor'){
+      const payload = { doctorId: m.data.doctorId, ...readDoctorForm() };
+      await api('updateDoctor', payload, 'POST');
+      showToast('Doctor updated');
+    } else if (m.type==='addRevenue'){
+      const payload = readRevenueForm();
+      await api('addRevenueEntry', payload, 'POST');
+      showToast('Revenue entry added');
+    } else if (m.type==='editRevenue'){
+      const payload = { entryId: m.data.entryId, ...readRevenueForm() };
+      await api('updateRevenueEntry', payload, 'POST');
+      showToast('Revenue entry updated');
+    } else if (m.type==='editPayroll'){
+      const payload = {
+        payrollId: m.data.payrollId,
+        professionalCharges: val('f_professionalCharges'),
+        allowances: val('f_allowances'),
+        bonus: val('f_bonus'),
+        deductions: val('f_deductions'),
+        reimbursements: val('f_reimbursements'),
+        notes: val('f_notes')
+      };
+      await api('updatePayrollInput', payload, 'POST');
+      showToast('Payroll updated');
+    } else if (m.type==='importRevenue'){
+      const rows = m.data.rows || [];
+      if (rows.length===0){ showToast('No rows to import — upload a file or paste rows first', 'error'); return; }
+      const res = await api('bulkImportRevenue', { rows }, 'POST');
+      showToast(`Imported ${res.imported} rows${res.skippedCount ? `, skipped ${res.skippedCount}` : ''}`);
+    }
+    STATE.modal = null;
+    await loadAll();
+    if (STATE.tab==='revenue') await loadRevenueForMonth();
+    render();
+  } catch(e){ /* toast already shown by api() */ }
+}
+
+function val(id){ const el = document.getElementById(id); return el ? el.value : ''; }
+function readDoctorForm(){
+  return {
+    doctorName: val('f_doctorName'),
+    displayName: val('f_displayName') || val('f_doctorName'),
+    specialty: val('f_specialty'),
+    professionalCharges: Number(val('f_professionalCharges'))||0,
+    status: val('f_status'),
+    notes: val('f_notes')
+  };
+}
+function readRevenueForm(){
+  return {
+    doctorId: val('f_doctorId'),
+    billDate: val('f_billDate'),
+    billNo: val('f_billNo'),
+    patientName: val('f_patientName'),
+    serviceCategory: val('f_serviceCategory'),
+    serviceName: val('f_serviceName'),
+    grossAmount: Number(val('f_grossAmount'))||0,
+    discountAmt: Number(val('f_discountAmt'))||0,
+    paymentStatus: val('f_paymentStatus'),
+    refundFlag: val('f_refundFlag'),
+    referralSource: val('f_referralSource'),
+    notes: val('f_notes')
+  };
+}
+
+/* ---- import parsing (CSV file or pasted tab-separated text) ---- */
+function handleImportFilePreview(e){
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const rows = parseDelimited(ev.target.result, ',');
+    STATE.modal.data.rows = rows;
+    document.getElementById('importPreview').innerHTML = `${rows.length} rows parsed and ready to import.`;
+  };
+  reader.readAsText(file);
+}
+function handleImportPastePreview(e){
+  const text = e.target.value;
+  const rows = parseDelimited(text, '\t');
+  STATE.modal.data.rows = rows;
+  document.getElementById('importPreview').innerHTML = `${rows.length} rows parsed and ready to import.`;
+}
+// Maps loose Clinicea-style headers to our normalized row shape.
+function parseDelimited(text, delim){
+  const lines = text.split(/\r?\n/).filter(l => l.trim().length);
+  if (lines.length < 2) return [];
+  const headers = lines[0].split(delim).map(h => h.trim().toLowerCase());
+  const find = (...names) => headers.findIndex(h => names.some(n => h.includes(n)));
+  const idx = {
+    billDate: find('bill date','date'),
+    billNo: find('bill no','invoice no'),
+    patientName: find('client name','patient','bill for'),
+    doctorName: find('consulted by','doctor name','doctor'),
+    serviceCategory: find('servicecategory','service category','category'),
+    serviceName: find('item','service name','procedure'),
+    grossAmount: find('total amt','paid amt','selling price','before tax','price','invoice value'),
+    discountAmt: find('discount amt','discount'),
+    paymentStatus: find('status'),
+    referralSource: find('source','remarks')
+  };
+  return lines.slice(1).map(line => {
+    const cells = line.split(delim).map(c => c.trim());
+    const get = (i) => i>=0 && i<cells.length ? cells[i] : '';
+    let billDateRaw = get(idx.billDate);
+    let billDate = normalizeDate(billDateRaw);
+    return {
+      billDate,
+      billNo: get(idx.billNo),
+      patientName: get(idx.patientName),
+      doctorName: get(idx.doctorName),
+      serviceCategory: get(idx.serviceCategory),
+      serviceName: get(idx.serviceName) || get(idx.serviceCategory),
+      grossAmount: parseFloat((get(idx.grossAmount)||'0').replace(/[^0-9.]/g,'')) || 0,
+      discountAmt: parseFloat((get(idx.discountAmt)||'0').replace(/[^0-9.]/g,'')) || 0,
+      paymentStatus: get(idx.paymentStatus) || 'Full Paid',
+      referralSource: get(idx.referralSource)
+    };
+  }).filter(r => r.doctorName && r.billDate);
+}
+function normalizeDate(raw){
+  if (!raw) return '';
+  let mdy = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (mdy) return `${mdy[3]}-${mdy[2].padStart(2,'0')}-${mdy[1].padStart(2,'0')}`;
+  if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0,10);
+  const d = new Date(raw);
+  if (!isNaN(d.getTime())) return d.toISOString().slice(0,10);
+  return '';
+}
+
+/* ============================================================================
+   INIT
+   ============================================================================ */
+loadAll();
+</script>
+</body>
+</html>
